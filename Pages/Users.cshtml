@@ -1,0 +1,68 @@
+@page
+@model IdentityApp.Pages.UsersModel
+@using IdentityApp.Models
+@using Microsoft.AspNetCore.Authorization
+@attribute [Authorize]
+
+@{
+    ViewData["Title"] = "Lista użytkowników";
+    var registeredUsers = "Zarejestrowani użytkownicy";
+    var totalUsers = "Liczba użytkowników:";
+    var backToHome = "Powrót do strony głównej";
+    var emailAddress = "Adres e-mail";
+    var registrationDate = "Data rejestracji";
+    var id = "ID";
+}
+
+<div class="users-container">
+    <!-- Header Section -->
+    <div class="users-header mb-4">
+        <div class="d-flex justify-content-between align-items-center">
+            <div>
+                <h1 class="display-5 mb-1">@registeredUsers</h1>
+                <p class="text-muted">@totalUsers: <strong>@Model.Users.Count</strong></p>
+            </div>
+            <a href="/" class="btn btn-outline-primary btn-lg">
+                <i class="bi bi-arrow-left"></i> @backToHome
+            </a>
+        </div>
+    </div>
+
+    <!-- Users Table Section -->
+    @if (Model.Users.Count > 0)
+    {
+        <div class="table-responsive">
+            <table class="table table-hover table-striped">
+                <thead class="table-dark">
+                    <tr>
+                        <th scope="col">@emailAddress</th>
+                        <th scope="col">@registrationDate</th>
+                        <th scope="col">@id</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var user in Model.Users)
+                    {
+                        <tr>
+                            <td class="align-middle">
+                                <i class="bi bi-person-circle"></i>
+                                <span class="ms-2">@user.Email</span>
+                            </td>
+                            <td class="align-middle">@user.CreatedAt.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td class="align-middle">
+                                <code class="text-secondary small">@user.Id.Substring(0, Math.Min(8, user.Id.Length))...</code>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info text-center py-5" role="alert">
+            <i class="bi bi-info-circle" style="font-size: 2rem;"></i>
+            <p class="mt-3 mb-0">No users registered yet.</p>
+        </div>
+    }
+</div>

@@ -1,0 +1,74 @@
+@page
+@model IdentityApp.Pages.Account.LoginModel
+@{
+    ViewData["Title"] = "Login";
+    var signIn = "Zaloguj się do swojego konta";
+    var emailAddress = "Adres e-mail";
+    var password = "Hasło";
+    var rememberMe = "Zapamiętaj mnie na 30 dni";
+    var dontHaveAccount = "Nie masz konta?";
+    var createOne = "Załóż konto tutaj";
+    var loginError = "Błąd logowania:";
+    var welcomeBack = "Witamy ponownie! Zaloguj się na swoje konto";
+}
+
+<div class="auth-container">
+    <div class="auth-card">
+        <div class="auth-header">
+            <i class="bi bi-box-arrow-in-right"></i>
+            <h2>@signIn</h2>
+            <p class="text-muted">@welcomeBack</p>
+        </div>
+
+        @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+        {
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                <i class="bi bi-exclamation-triangle"></i>
+                <strong>@loginError</strong> @Model.ErrorMessage
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+
+        <form method="post" class="auth-form">
+            <div class="mb-3">
+                <label for="Input_Email" class="form-label">@emailAddress</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                    <input asp-for="Input.Email" type="email" class="form-control" placeholder="you@example.com" required />
+                </div>
+                <small class="text-danger d-block mt-1">
+                    <span asp-validation-for="Input.Email"></span>
+                </small>
+            </div>
+
+            <div class="mb-3">
+                <label for="Input_Password" class="form-label">@password</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                    <input asp-for="Input.Password" type="password" class="form-control" placeholder="••••••••" required />
+                </div>
+                <small class="text-danger d-block mt-1">
+                    <span asp-validation-for="Input.Password"></span>
+                </small>
+            </div>
+
+            <div class="mb-3 form-check">
+                <input asp-for="Input.RememberMe" type="checkbox" class="form-check-input" id="Input_RememberMe" />
+                <label class="form-check-label" for="Input_RememberMe">
+                    @rememberMe
+                </label>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 btn-lg">
+                <i class="bi bi-key"></i> @signIn
+            </button>
+        </form>
+
+        <div class="auth-footer">
+            <p class="mb-0">
+                @dontHaveAccount
+                <a href="/Account/Register" class="fw-bold">@createOne</a>
+            </p>
+        </div>
+    </div>
+</div>

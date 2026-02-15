@@ -1,0 +1,75 @@
+@page
+@model IdentityApp.Pages.Account.RegisterModel
+@{
+    ViewData["Title"] = "Rejestracja";
+    var register = "Zarejestruj się";
+    var emailAddress = "Adres e-mail";
+}
+
+<div class="auth-container">
+    <div class="auth-card">
+        <div class="auth-header">
+            <i class="bi bi-person-plus-fill"></i>
+            <h2>@register</h2>
+            <p class="text-muted">Join IdentityApp and start using our platform</p>
+        </div>
+
+        @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+        {
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                <i class="bi bi-exclamation-triangle"></i>
+                <strong>Registration Error:</strong> @Model.ErrorMessage
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+
+        <form method="post" class="auth-form">
+            <div class="mb-3">
+                <label for="Input_Email" class="form-label">@emailAddress</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                    <input asp-for="Input.Email" type="email" class="form-control" placeholder="you@example.com" required />
+                </div>
+                <small class="text-danger d-block mt-1">
+                    <span asp-validation-for="Input.Email"></span>
+                </small>
+            </div>
+
+            <div class="mb-3">
+                <label for="Input_Password" class="form-label">Password</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                    <input asp-for="Input.Password" type="password" class="form-control" placeholder="••••••••" required />
+                </div>
+                <small class="text-muted d-block mt-1">
+                    At least 6 characters with upper and lower case letters
+                </small>
+                <small class="text-danger d-block mt-1">
+                    <span asp-validation-for="Input.Password"></span>
+                </small>
+            </div>
+
+            <div class="mb-3">
+                <label for="Input_ConfirmPassword" class="form-label">Confirm Password</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-lock-check"></i></span>
+                    <input asp-for="Input.ConfirmPassword" type="password" class="form-control" placeholder="••••••••" required />
+                </div>
+                <small class="text-danger d-block mt-1">
+                    <span asp-validation-for="Input.ConfirmPassword"></span>
+                </small>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 btn-lg">
+                <i class="bi bi-pencil-square"></i> @register
+            </button>
+        </form>
+
+        <div class="auth-footer">
+            <p class="mb-0">
+                Already have an account?
+                <a href="/Account/Login" class="fw-bold">Sign in here</a>
+            </p>
+        </div>
+    </div>
+</div>
