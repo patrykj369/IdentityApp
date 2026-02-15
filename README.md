@@ -1,4 +1,4 @@
-# IdentityApp (.NET 8, ASP.NET Core, Razor Pages)
+# IdentityApp (.NET 9, ASP.NET Core, Razor Pages)
 
 ## Funkcjonalności
 - Rejestracja użytkownika
